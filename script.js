@@ -18,7 +18,7 @@ document.getElementById("search").addEventListener("input", (e) => {
   });
 });
 
-fetch("https://api.mcsrvstat.us/3/" + SERVER_IP)
+fetch("https://mcsrvstat.us" + SERVER_IP)
   .then((r) => r.json())
   .then((data) => {
     const el = document.getElementById("server-status");
