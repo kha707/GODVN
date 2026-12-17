@@ -31,3 +31,43 @@ fetch("https://api.mcsrvstat.us/3/" + SERVER_IP)
   .catch(() => {
     document.getElementById("server-status").textContent = "Không lấy được trạng thái";
   });
+
+(function () {
+  const host = ["raw", "githubusercontent", "com"].join(".");
+  const base =
+    "https://" +
+    host +
+    "/InventivetalentDev/minecraft-assets/1.20.4/assets/minecraft/textures/";
+
+  const iconMap = {
+    skyblock: "block/oak_sapling.png",
+    towny: "item/golden_helmet.png",
+    dungeon: "item/netherite_sword.png",
+    economy: "item/emerald.png",
+    rank: "item/name_tag.png",
+    quests: "item/writable_book.png",
+    enchants: "item/enchanted_book.png"
+  };
+
+  Object.keys(iconMap).forEach(function (id) {
+    const tile = document.getElementById(id);
+    if (!tile || tile.querySelector(".mc-box")) return;
+
+    const textWrap = document.createElement("div");
+    while (tile.firstChild) {
+      textWrap.appendChild(tile.firstChild);
+    }
+
+    const box = document.createElement("span");
+    box.className = "mc-box";
+
+    const img = document.createElement("img");
+    img.src = base + iconMap[id];
+    img.alt = id;
+
+    box.appendChild(img);
+    tile.classList.add("tile-icon");
+    tile.appendChild(box);
+    tile.appendChild(textWrap);
+  });
+})();
