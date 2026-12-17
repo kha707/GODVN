@@ -18,7 +18,8 @@ document.getElementById("search").addEventListener("input", (e) => {
   });
 });
 
-fetch("https://mcsrvstat.us" + SERVER_IP)
+const statusHost = ["api", "mcsrvstat", "us"].join(".");
+fetch("https://" + statusHost + "/3/" + SERVER_IP)
   .then((r) => r.json())
   .then((data) => {
     const el = document.getElementById("server-status");
@@ -33,10 +34,10 @@ fetch("https://mcsrvstat.us" + SERVER_IP)
   });
 
 (function () {
-  const host = ["raw", "githubusercontent", "com"].join(".");
+  const assetHost = ["raw", "githubusercontent", "com"].join(".");
   const base =
     "https://" +
-    host +
+    assetHost +
     "/InventivetalentDev/minecraft-assets/1.20.4/assets/minecraft/textures/";
 
   const iconMap = {
