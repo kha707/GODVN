@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GODVN Server Wiki</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">GODVN <span>Wiki</span></div>
+    <nav class="nav">
+      <a class="active" href="#home">Trang Chủ</a>
+      <a href="#event">Sự Kiện</a>
+      <a href="#enchants">Phù Phép</a>
+      <a href="#changelog">Update</a>
+    </nav>
+    <input id="search" type="text" placeholder="Tìm tính năng, lệnh..." />
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="card donate">
+        <h3>Support &amp; Donate</h3>
+        <p>Giúp duy trì server hoạt động 24/7.</p>
+        <a class="btn yellow" href="https://discord.gg" target="_blank" rel="noopener noreferrer">Support / Donate</a>
+      </div>
+
+      <div class="menu-group">
+        <h4>HỆ THỐNG CỐT LÕI</h4>
+        <a href="#skyblock">Skyblock</a>
+        <a href="#custom">Custom Items / Boss</a>
+        <h4>KINH TẾ</h4>
+        <a href="#economy">Economy</a>
+        <a href="#rank">Rank / Prefix</a>
+        <a href="#quests">Daily Quests</a>
+      </div>
+    </aside>
+
+    <section class="content" id="home">
+      <div class="card">
+        <h1>Wiki Chính Thức — GODVN</h1>
+        <p>Tổng hợp hướng dẫn lệnh, tính năng, sự kiện và nội quy cho người chơi.</p>
+      </div>
+
+      <div class="card banner" id="event">
+        <span class="badge">SỰ KIỆN ĐANG DIỄN RA</span>
+        <h2>SUMMER 2026 — QUÀ TẶNG MÙA HÈ</h2>
+        <p>Vào game và gõ lệnh <code>/summer2026</code> để nhận quà.</p>
+      </div>
+
+      <div class="grid" id="feature-grid">
+        <a class="tile" id="skyblock" href="#"><b>Skyblock</b><span>Đảo riêng • /is</span></a>
+        <a class="tile" id="economy" href="#"><b>Economy</b><span>/shop • /ah</span></a>
+        <a class="tile" id="rank" href="#"><b>Rank / Prefix</b><span>Danh hiệu • /rank</span></a>
+        <a class="tile" id="custom" href="#"><b>Custom Items</b><span>Vật phẩm • Boss</span></a>
+        <a class="tile" id="quests" href="#"><b>Daily Quests</b><span>Nhiệm vụ mỗi ngày</span></a>
+        <a class="tile" id="enchants" href="#"><b>Enchantments</b><span>Phù phép mở rộng</span></a>
+      </div>
+    </section>
+
+    <aside class="rightbar">
+      <div class="card">
+        <h3>Kết Nối Server</h3>
+        <div class="ip-box" id="server-ip">play.tenserver.vn</div>
+        <button class="btn green" id="copy-btn">Copy IP</button>
+        <p class="status" id="server-status">Đang kiểm tra trạng thái...</p>
+      </div>
+
+      <div class="card">
+        <h3>Bản Đồ Trực Tiếp</h3>
+        <p>Xem bản đồ Overworld, Nether và End.</p>
+        <a class="btn blue" href="http://play.tenserver.vn:8100" target="_blank" rel="noopener noreferrer">Mở Live Map</a>
+      </div>
+
+      <div class="card rules">
+        <h3>Nội Quy Server</h3>
+        <ol>
+          <li>Cấm Hack, Cheat, X-Ray và lợi dụng bug/dupe.</li>
+          <li>Tôn trọng cộng đồng, không spam chat.</li>
+          <li>Không grief, trộm đồ hoặc lừa đảo giao dịch.</li>
+          <li>Không dùng tài khoản phụ để cày quà sự kiện.</li>
+        </ol>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

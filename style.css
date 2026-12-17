@@ -1,0 +1,60 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, sans-serif;
+  background: #0d1117;
+  color: #e6edf3;
+  line-height: 1.5;
+}
+a { color: inherit; text-decoration: none; }
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 20px; background: #111827; border-bottom: 1px solid #263041;
+  position: sticky; top: 0;
+}
+.brand { font-weight: 700; }
+.brand span { color: #9ca3af; font-weight: 400; }
+.nav { display: flex; gap: 8px; flex-wrap: wrap; }
+.nav a { padding: 6px 10px; border-radius: 6px; font-size: 14px; color: #cbd5e1; }
+.nav a.active, .nav a:hover { background: #1f2937; color: #fff; }
+#search {
+  background: #0b1220; border: 1px solid #334155; color: #fff;
+  padding: 6px 10px; border-radius: 6px; width: 220px;
+}
+.layout {
+  display: grid; grid-template-columns: 240px 1fr 270px;
+  gap: 16px; max-width: 1360px; margin: 18px auto; padding: 0 16px;
+}
+.card {
+  background: #141b26; border: 1px solid #263244;
+  border-radius: 10px; padding: 14px; margin-bottom: 14px;
+}
+.donate { border-color: #eab30866; }
+.banner { background: linear-gradient(135deg, #102a43, #0f3d5e); border-color: #38bdf866; }
+.badge { font-size: 11px; color: #38bdf8; font-weight: 700; }
+.menu-group h4 { font-size: 11px; color: #94a3b8; margin: 12px 0 6px; }
+.menu-group a { display: block; padding: 6px 8px; border-radius: 6px; font-size: 14px; color: #cbd5e1; }
+.menu-group a:hover { background: #1e293b; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tile {
+  background: #141b26; border: 1px solid #263244; border-radius: 8px;
+  padding: 12px; display: flex; flex-direction: column; gap: 4px;
+}
+.tile span { font-size: 12px; color: #94a3b8; }
+.tile:hover { border-color: #38bdf8; }
+.ip-box {
+  background: #0b1220; border: 1px solid #16a34a66; color: #4ade80;
+  text-align: center; padding: 8px; border-radius: 6px; font-weight: 700; margin: 8px 0;
+}
+.btn {
+  display: block; width: 100%; text-align: center; border: none;
+  padding: 8px 10px; border-radius: 6px; font-weight: 600; cursor: pointer; margin-top: 8px;
+}
+.yellow { background: #facc15; color: #111; }
+.green { background: #16a34a; color: #fff; }
+.blue { background: #0284c7; color: #fff; }
+.status { font-size: 12px; color: #94a3b8; text-align: center; margin-top: 8px; }
+.rules ol { padding-left: 18px; font-size: 13px; color: #cbd5e1; display: grid; gap: 6px; }
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr 1fr; }
+}
