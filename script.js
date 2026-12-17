@@ -72,3 +72,32 @@ fetch("https://" + statusHost + "/3/" + SERVER_IP)
     tile.appendChild(textWrap);
   });
 })();
+(function () {
+  const assetHost = ["raw", "githubusercontent", "com"].join(".");
+  const base =
+    "https://" +
+    assetHost +
+    "/InventivetalentDev/minecraft-assets/1.20.4/assets/minecraft/textures/";
+
+  const menuIcons = {
+    "#skyblock-guide": "block/oak_sapling.png",
+    "#towny-guide": "item/golden_helmet.png",
+    "#dungeon": "item/netherite_sword.png",
+    "#economy": "item/emerald.png",
+    "#rank": "item/name_tag.png",
+    "#quests": "item/writable_book.png",
+    "#enchants": "item/enchanted_book.png",
+    "#skyblock-rules": "item/book.png",
+    "#rules": "item/iron_sword.png"
+  };
+
+  document.querySelectorAll(".menu-group a").forEach(function (link) {
+    const file = menuIcons[link.getAttribute("href")];
+    if (!file || link.querySelector(".menu-icon")) return;
+    const img = document.createElement("img");
+    img.className = "menu-icon";
+    img.src = base + file;
+    img.alt = "";
+    link.insertBefore(img, link.firstChild);
+  });
+})();
