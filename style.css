@@ -103,8 +103,25 @@ code {
   align-items: center;
   gap: 12px;
 }
-.tile-icon div {
+.tile-icon > div {
   display: flex;
   flex-direction: column;
   gap: 2px;
+}
+.mc-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: #0b1220;
+  border: 1px solid #1f2937;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.mc-box img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  image-rendering: pixelated;
 }
