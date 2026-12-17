@@ -41,3 +41,40 @@ code { background: #0b1220; border: 1px solid #263244; padding: 1px 5px; border-
   .layout { grid-template-columns: 1fr; }
   .grid { grid-template-columns: 1fr 1fr; }
 }
+.menu-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+
+.rules ol {
+  list-style: none;
+  padding-left: 0;
+  counter-reset: rule-num;
+}
+
+.rules ol li {
+  counter-increment: rule-num;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.rules ol li::before {
+  content: counter(rule-num);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #0284c7;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
