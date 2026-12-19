@@ -295,3 +295,37 @@ code {
   image-rendering: pixelated;
   border: 1px solid #3a2d1b;
 }
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.event-grid .card {
+  margin-bottom: 0;
+}
+
+.banner-noel {
+  background: linear-gradient(125deg, #5b1118 0%, #113524 65%, #121614 100%);
+  border-color: #ef444466;
+}
+
+.banner-noel .badge {
+  color: #86efac;
+}
+
+.banner-newyear {
+  background: linear-gradient(125deg, #3b2608 0%, #1e1b4b 65%, #11131f 100%);
+  border-color: #facc1566;
+}
+
+.banner-newyear .badge {
+  color: #fde047;
+}
+
+@media (max-width: 1000px) {
+  .event-grid {
+    grid-template-columns: 1fr;
+  }
+}
