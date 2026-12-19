@@ -101,3 +101,40 @@ fetch("https://" + statusHost + "/3/" + SERVER_IP)
     link.insertBefore(img, link.firstChild);
   });
 })();
+(function () {
+  if (document.getElementById("snow-style")) return;
+
+  const style = document.createElement("style");
+  style.id = "snow-style";
+  style.textContent =
+    "@keyframes godvn-fall {" +
+    "0% { transform: translateY(-10vh) translateX(0); opacity: 0; }" +
+    "15% { opacity: 0.75; }" +
+    "100% { transform: translateY(105vh) translateX(24px); opacity: 0.15; }" +
+    "}" +
+    ".snow-layer {" +
+    "position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 5;" +
+    "}" +
+    ".snow-dot {" +
+    "position: absolute; top: -10px; border-radius: 50%; background: #ffffff;" +
+    "animation: godvn-fall linear infinite;" +
+    "}";
+  document.head.appendChild(style);
+
+  const layer = document.createElement("div");
+  layer.className = "snow-layer";
+
+  for (let i = 0; i < 28; i++) {
+    const dot = document.createElement("span");
+    dot.className = "snow-dot";
+    const size = 2 + (i % 3);
+    dot.style.width = size + "px";
+    dot.style.height = size + "px";
+    dot.style.left = ((i * 37) % 100) + "vw";
+    dot.style.animationDuration = (7 + (i % 6) * 1.4) + "s";
+    dot.style.animationDelay = (-1 * (i % 9)) + "s";
+    layer.appendChild(dot);
+  }
+
+  document.body.appendChild(layer);
+})();
