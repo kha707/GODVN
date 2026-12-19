@@ -108,15 +108,17 @@ fetch("https://" + statusHost + "/3/" + SERVER_IP)
   style.id = "snow-style";
   style.textContent =
     "@keyframes godvn-fall {" +
-    "0% { transform: translateY(-10vh) translateX(0); opacity: 0; }" +
-    "15% { opacity: 0.75; }" +
-    "100% { transform: translateY(105vh) translateX(24px); opacity: 0.15; }" +
+    "0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }" +
+    "12% { opacity: 0.9; }" +
+    "88% { opacity: 0.75; }" +
+    "100% { transform: translateY(105vh) translateX(35px) rotate(180deg); opacity: 0; }" +
     "}" +
     ".snow-layer {" +
-    "position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 5;" +
+    "position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 9999;" +
     "}" +
-    ".snow-dot {" +
-    "position: absolute; top: -10px; border-radius: 50%; background: #ffffff;" +
+    ".snow-flake {" +
+    "position: absolute; top: -24px; color: #e0f2fe; user-select: none;" +
+    "text-shadow: 0 0 6px rgba(255, 255, 255, 0.75);" +
     "animation: godvn-fall linear infinite;" +
     "}";
   document.head.appendChild(style);
@@ -124,17 +126,17 @@ fetch("https://" + statusHost + "/3/" + SERVER_IP)
   const layer = document.createElement("div");
   layer.className = "snow-layer";
 
-  for (let i = 0; i < 28; i++) {
-    const dot = document.createElement("span");
-    dot.className = "snow-dot";
-    const size = 2 + (i % 3);
-    dot.style.width = size + "px";
-    dot.style.height = size + "px";
-    dot.style.left = ((i * 37) % 100) + "vw";
-    dot.style.animationDuration = (7 + (i % 6) * 1.4) + "s";
-    dot.style.animationDelay = (-1 * (i % 9)) + "s";
-    layer.appendChild(dot);
+  for (let i = 0; i < 32; i++) {
+    const flake = document.createElement("span");
+    flake.className = "snow-flake";
+    flake.textContent = i % 2 === 0 ? "❄" : "❅";
+    flake.style.fontSize = (11 + (i % 4) * 3) + "px";
+    flake.style.left = ((i * 29) % 100) + "vw";
+    flake.style.animationDuration = (6 + (i % 5) * 1.5) + "s";
+    flake.style.animationDelay = (-1 * (i % 8)) + "s";
+    layer.appendChild(flake);
   }
 
   document.body.appendChild(layer);
 })();
+
