@@ -329,3 +329,67 @@ code {
     grid-template-columns: 1fr;
   }
 }
+.report-tool {
+  border-color: #d9770666;
+}
+
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.report-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: #dfd8ca;
+}
+
+.report-field.full {
+  grid-column: 1 / -1;
+}
+
+.report-field input,
+.report-field select,
+.report-field textarea {
+  background: #1c1711;
+  border: 1px solid #3f3220;
+  color: #f5f0e6;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.report-field textarea {
+  min-height: 120px;
+  resize: vertical;
+  font-family: ui-monospace, monospace;
+}
+
+.penalty-box {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #231610;
+  border: 1px solid #d9770688;
+  font-size: 13px;
+  color: #fde68a;
+}
+
+.report-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+@media (max-width: 1000px) {
+  .report-grid,
+  .report-actions {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+  }
+}
