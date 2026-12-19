@@ -280,3 +280,18 @@ code {
     grid-template-columns: 1fr;
   }
 }
+.hero-card {
+  overflow: hidden;
+}
+
+.hero-banner {
+  display: block;
+  width: 100%;
+  max-height: 290px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  image-rendering: pixelated;
+  border: 1px solid #3a2d1b;
+}
