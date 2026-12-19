@@ -324,6 +324,11 @@ fetch("https://" + statusHost + "/3/" + SERVER_IP)
   });
 
   refresh();
-  host.appendChild(card);
+  const leftSidebar = document.querySelector("aside.sidebar");
+  if (leftSidebar) {
+    leftSidebar.appendChild(card);
+  } else {
+    host.appendChild(card);
+  }
 })();
 
