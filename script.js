@@ -139,4 +139,191 @@ fetch("https://" + statusHost + "/3/" + SERVER_IP)
 
   document.body.appendChild(layer);
 })();
+(function () {
+  if (document.getElementById("report-tool")) return;
+  const host = document.getElementById("home");
+  if (!host) return;
+
+  const rulesData = {
+    "Phá đảo (Insiding / Grief)": {
+      mode: "Skyblock",
+      penalties: [
+        "Hoàn trả tài sản (nếu truy vết được) + Jail 3 ngày",
+        "Hoàn trả tài sản (nếu truy vết được) + Jail 7 ngày",
+        "Ban vĩnh viễn"
+      ]
+    },
+    "TP-Trap / Warp-Trap / Lừa đảo": {
+      mode: "Skyblock",
+      penalties: [
+        "Hoàn trả tài sản (nếu truy vết được) + Jail 3 ngày",
+        "Hoàn trả tài sản (nếu truy vết được) + Jail 7 ngày",
+        "Ban vĩnh viễn"
+      ]
+    },
+    "Bơm đồ bằng Clone đua /is top": {
+      mode: "Skyblock",
+      penalties: [
+        "Thu hồi toàn bộ tài sản, trừ điểm hoặc reset cấp đảo và Ban",
+        "Thu hồi toàn bộ tài sản, reset cấp đảo và Ban vĩnh viễn",
+        "Thu hồi toàn bộ tài sản, reset cấp đảo và Ban vĩnh viễn"
+      ]
+    },
+    "Máy gây lag / Auto-farm sai quy định": {
+      mode: "Skyblock",
+      penalties: [
+        "Nhắc nhở và tháo dỡ máy",
+        "Jail 12 tiếng – 3 ngày",
+        "Jail 3 ngày và tháo dỡ toàn bộ khu farm"
+      ]
+    },
+    "Gộp Town khi đang tranh chấp": {
+      mode: "Towny",
+      penalties: [
+        "Jail 12 tiếng",
+        "Jail 3 ngày",
+        "Ban khỏi server"
+      ]
+    },
+    "Spawn Killing / Combat Log / Phá Town ngoài War": {
+      mode: "Towny",
+      penalties: [
+        "Jail 1 ngày",
+        "Jail 3 ngày",
+        "Jail 7 ngày hoặc Ban vĩnh viễn"
+      ]
+    },
+    "Spam / CAPS / Sai kênh /trade hoặc /g": {
+      mode: "Luật chung",
+      penalties: [
+        "Cảnh cáo / Mute chat 30p – 2h",
+        "Mute chat 2h hoặc Jail 1 ngày",
+        "Jail 3 ngày / 7 ngày"
+      ]
+    },
+    "Hacks / X-ray / Free-cam / Fly": {
+      mode: "Luật chung",
+      penalties: [
+        "Ban vĩnh viễn",
+        "Ban vĩnh viễn",
+        "Ban vĩnh viễn"
+      ]
+    }
+  };
+
+  const card = document.createElement("div");
+  card.className = "card report-tool";
+  card.id = "report-tool";
+
+  const title = document.createElement("h2");
+  title.textContent = "Tra Cứu Mức Phạt & Tạo Phiếu Tố Cáo Discord";
+  card.appendChild(title);
+
+  const grid = document.createElement("div");
+  grid.className = "report-grid";
+
+  function makeField(labelText, el, isFull) {
+    const wrap = document.createElement("label");
+    wrap.className = "report-field" + (isFull ? " full" : "");
+    const span = document.createElement("span");
+    span.textContent = labelText;
+    wrap.appendChild(span);
+    wrap.appendChild(el);
+    grid.appendChild(wrap);
+  }
+
+  const ruleSelect = document.createElement("select");
+  Object.keys(rulesData).forEach(function (name) {
+    const opt = document.createElement("option");
+    opt.value = name;
+    opt.textContent = "[" + rulesData[name].mode + "] " + name;
+    ruleSelect.appendChild(opt);
+  });
+  makeField("Hành vi vi phạm", ruleSelect, true);
+
+  const countSelect = document.createElement("select");
+  ["Lần 1", "Lần 2", "Lần 3+"].forEach(function (label, idx) {
+    const opt = document.createElement("option");
+    opt.value = String(idx);
+    opt.textContent = label;
+    countSelect.appendChild(opt);
+  });
+  makeField("Số lần vi phạm", countSelect, false);
+
+  const targetInput = document.createElement("input");
+  targetInput.placeholder = "Ví dụ: Steve123";
+  makeField("Tên người vi phạm", targetInput, false);
+
+  const reporterInput = document.createElement("input");
+  reporterInput.placeholder = "Tên ingame của bạn";
+  makeField("Người tố cáo", reporterInput, false);
+
+  const proofInput = document.createElement("input");
+  proofInput.placeholder = "Tọa độ hoặc link ảnh / video";
+  makeField("Tọa độ & Bằng chứng", proofInput, false);
+
+  card.appendChild(grid);
+
+  const penaltyBox = document.createElement("div");
+  penaltyBox.className = "penalty-box";
+  card.appendChild(penaltyBox);
+
+  const output = document.createElement("textarea");
+  output.readOnly = true;
+  makeField("Mẫu phiếu gửi Discord (bấm Copy rồi dán vào ticket)", output, true);
+
+  const actions = document.createElement("div");
+  actions.className = "report-actions";
+
+  const copyBtn = document.createElement("button");
+  copyBtn.type = "button";
+  copyBtn.className = "btn green";
+  copyBtn.textContent = "Copy Phiếu Tố Cáo";
+
+  const discordLink = document.createElement("a");
+  discordLink.className = "btn yellow";
+  discordLink.textContent = "Mở Discord Server";
+  const inviteHost = ["discord", "gg"].join(".");
+  discordLink.href = "https://" + inviteHost + "/bFsGHYpvQX";
+  discordLink.target = "_blank";
+  discordLink.rel = "noopener noreferrer";
+
+  actions.appendChild(copyBtn);
+  actions.appendChild(discordLink);
+  card.appendChild(actions);
+
+  function refresh() {
+    const key = ruleSelect.value;
+    const info = rulesData[key];
+    const idx = Number(countSelect.value);
+    const penalty = info.penalties[idx];
+    const timesText = countSelect.options[idx].textContent;
+
+    penaltyBox.textContent = "Mức xử lý dự kiến (" + info.mode + " • " + timesText + "): " + penalty;
+    output.value =
+      "**PHIẾU TỐ CÁO VI PHẠM — GODVN.ONLINE**\n" +
+      "• Cụm chơi: " + info.mode + "\n" +
+      "• Người tố cáo: " + (reporterInput.value.trim() || "(chưa điền)") + "\n" +
+      "• Người vi phạm: " + (targetInput.value.trim() || "(chưa điền)") + "\n" +
+      "• Lỗi vi phạm: " + key + " (" + timesText + ")\n" +
+      "• Mức phạt tham chiếu: " + penalty + "\n" +
+      "• Tọa độ / Bằng chứng: " + (proofInput.value.trim() || "(đính kèm ảnh/video bên dưới)");
+  }
+
+  [ruleSelect, countSelect, targetInput, reporterInput, proofInput].forEach(function (el) {
+    el.addEventListener("input", refresh);
+    el.addEventListener("change", refresh);
+  });
+
+  copyBtn.addEventListener("click", async function () {
+    await navigator.clipboard.writeText(output.value);
+    copyBtn.textContent = "Đã Copy Phiếu!";
+    setTimeout(function () {
+      copyBtn.textContent = "Copy Phiếu Tố Cáo";
+    }, 1500);
+  });
+
+  refresh();
+  host.appendChild(card);
+})();
 
