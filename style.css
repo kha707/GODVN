@@ -441,3 +441,27 @@ code {
   padding: 7px 8px;
   font-size: 12px;
 }
+.sidebar,
+.sidebar .report-tool,
+.sidebar .report-grid,
+.sidebar .report-field {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.sidebar .report-tool {
+  overflow: hidden;
+}
+
+.sidebar .report-field input,
+.sidebar .report-field select,
+.sidebar .report-field textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.sidebar .report-field select {
+  text-overflow: ellipsis;
+}
