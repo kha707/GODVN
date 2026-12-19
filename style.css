@@ -306,22 +306,22 @@ code {
   margin-bottom: 0;
 }
 
-.banner-noel {
-  background: linear-gradient(125deg, #5b1118 0%, #113524 65%, #121614 100%);
-  border-color: #ef444466;
+.card.banner.banner-noel {
+  background: linear-gradient(125deg, #6e121b 0%, #12402b 65%, #0e1c16 100%) !important;
+  border: 1px solid #ef4444 !important;
 }
 
-.banner-noel .badge {
-  color: #86efac;
+.card.banner.banner-noel .badge {
+  color: #86efac !important;
 }
 
-.banner-newyear {
-  background: linear-gradient(125deg, #3b2608 0%, #1e1b4b 65%, #11131f 100%);
-  border-color: #facc1566;
+.card.banner.banner-newyear {
+  background: linear-gradient(125deg, #4c3208 0%, #241f63 65%, #12142b 100%) !important;
+  border: 1px solid #facc15 !important;
 }
 
-.banner-newyear .badge {
-  color: #fde047;
+.card.banner.banner-newyear .badge {
+  color: #fde047 !important;
 }
 
 @media (max-width: 1000px) {
