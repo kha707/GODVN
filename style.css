@@ -393,3 +393,51 @@ code {
     flex-direction: column;
   }
 }
+.sidebar .report-tool {
+  margin-top: 16px;
+  padding: 12px;
+}
+
+.sidebar .report-tool h2 {
+  font-size: 14px;
+  color: #fde68a;
+  margin-bottom: 6px;
+}
+
+.sidebar .report-grid {
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.sidebar .report-field {
+  font-size: 12px;
+}
+
+.sidebar .report-field input,
+.sidebar .report-field select,
+.sidebar .report-field textarea {
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+.sidebar .report-field textarea {
+  min-height: 92px;
+}
+
+.sidebar .penalty-box {
+  font-size: 12px;
+  padding: 8px;
+  margin-top: 8px;
+}
+
+.sidebar .report-actions {
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.sidebar .report-actions .btn {
+  margin-top: 0;
+  padding: 7px 8px;
+  font-size: 12px;
+}
