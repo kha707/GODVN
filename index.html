@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GodVN.online Server Wiki</title>
-  <link rel="stylesheet" href="style.css?v=14" />
+  <link rel="stylesheet" href="style.css?v=16" />
 </head>
 <body>
   <header class="topbar">
@@ -12,6 +12,7 @@
     <nav class="nav">
       <a class="active" href="#home">Trang Chủ</a>
       <a href="#event">Sự Kiện</a>
+      <a href="#topup">Nạp Tiền</a>
       <a href="#skyblock-guide">Skyblock</a>
       <a href="#towny-guide">Towny</a>
       <a href="#skyblock-rules">Luật Skyblock</a>
@@ -25,13 +26,14 @@
       <div class="card donate">
         <h3>Support &amp; Donate</h3>
         <p>Giúp duy trì server GodVN.online 24/7.</p>
-        <a class="btn yellow" href="https://discord.gg/bFsGHYpvQX" target="_blank" rel="noopener noreferrer">Support / Discord</a>
+        <a class="btn yellow" href="#topup">Nạp Tiền / Donate</a>
       </div>
       <div class="menu-group">
         <h4>CỤM CHƠI CHÍNH</h4>
         <a href="#skyblock-guide">Skyblock (/is)</a>
         <a href="#towny-guide">Towny (/t, /n)</a>
         <h4>TÍNH NĂNG &amp; KINH TẾ</h4>
+        <a href="#topup">Nạp Tiền (/naptien)</a>
         <a href="#dungeon">Dungeon &amp; Boss</a>
         <a href="#economy">Economy</a>
         <a href="#rank">Rank / Prefix</a>
@@ -64,7 +66,6 @@
         </div>
       </div>
 
-
       <div class="grid" id="feature-grid">
         <a class="tile" id="skyblock" href="#skyblock-guide"><b>Skyblock</b><span>Đảo Riêng • /is</span></a>
         <a class="tile" id="towny" href="#towny-guide"><b>Towny</b><span>Thị trấn &amp; Quốc gia • /t • /n</span></a>
@@ -73,6 +74,90 @@
         <a class="tile" id="rank" href="#rank"><b>Rank / Prefix</b><span>Danh hiệu • /rank</span></a>
         <a class="tile" id="quests" href="#quests"><b>Daily Quests</b><span>Nhiệm vụ mỗi ngày</span></a>
         <a class="tile" id="enchants" href="#enchants"><b>Enchantments</b><span>Phù phép mở rộng</span></a>
+      </div>
+
+      <div class="card guide-section" id="topup">
+        <h2>Nạp Tiền &amp; Thẻ Cào Tự Động</h2>
+        <div class="rule-block">
+          <h3>1. Nạp Chuyển Khoản Ngân Hàng (VietQR SePay)</h3>
+          <p style="font-size:13px; color:#a89f91; margin-bottom:10px;">Chọn mệnh giá để lấy lệnh chuẩn hoặc gõ trực tiếp <code>/naptien</code> trong game để mở menu chọn gói (Hỗ trợ cả Java &amp; Bedrock):</p>
+          <div class="report-grid">
+            <label class="report-field">
+              <span>Chọn mệnh giá (VNĐ)</span>
+              <select id="topup-amount">
+                <option value="10000">10.000đ</option>
+                <option value="20000">20.000đ</option>
+                <option value="50000" selected>50.000đ</option>
+                <option value="100000">100.000đ</option>
+                <option value="200000">200.000đ</option>
+                <option value="500000">500.000đ</option>
+                <option value="1000000">1.000.000đ</option>
+              </select>
+            </label>
+            <label class="report-field">
+              <span>Lệnh nhập trong game</span>
+              <div style="display:flex; gap:6px;">
+                <input id="topup-cmd" type="text" value="/naptien 50000" readonly style="color:#4ade80; font-weight:bold;" />
+                <button type="button" id="copy-topup-btn" class="btn green" style="margin-top:0; width:auto; padding:0 14px;">Copy</button>
+              </div>
+            </label>
+          </div>
+          <ul class="cmd-list" style="margin-top:10px;">
+            <li><b>Bước 1:</b> Gõ <code>/naptien</code> (hoặc dán lệnh <code>/naptien &lt;số_tiền&gt;</code> ở trên) để hệ thống tạo đơn và đưa <b>Bản đồ mã QR</b> lên tay trái (kèm link QR trong khung chat).</li>
+            <li><b>Bước 2:</b> Mở App Ngân Hàng quét mã QR, hoặc chuyển khoản tới <b>MB Bank</b> — STK: <code>0378061803</code> với <b>đúng mã nội dung</b> dạng <code>UNGHOxxxxxx</code> hiện trên màn hình.</li>
+            <li><b>Thời gian duyệt:</b> Tự động kiểm tra mỗi <b>10 giây</b>; mã giao dịch có hiệu lực trong <b>15 phút</b>.</li>
+          </ul>
+        </div>
+
+        <div class="rule-block">
+          <h3>2. Nạp Thẻ Cào Điện Thoại</h3>
+          <ul class="cmd-list">
+            <li><b>Bước 1:</b> Vào game và gõ lệnh <code>/napthe</code> để mở giao diện chọn nhà mạng và mệnh giá.</li>
+            <li><b>Bước 2:</b> Nhập <b>Số Seri</b> và <b>Mã Thẻ</b> vào khung chat theo hướng dẫn (gõ <code>huy</code> nếu muốn hủy giữa chừng, thời gian chờ nhập 60 giây).</li>
+            <li><b>Lưu ý:</b> Hệ thống vẫn ghi nhận nếu chọn sai mệnh giá thẻ (tính theo giá trị thực tế); không gửi trùng một thẻ nhiều lần.</li>
+          </ul>
+        </div>
+
+        <div class="rule-block">
+          <h3>Ưu Đãi &amp; Lưu Ý Quan Trọng</h3>
+          <ul class="cmd-list">
+            <li>Áp dụng thưởng <b>Nạp Lần Đầu (First Topup)</b>, <b>Chuỗi Nạp (Streak)</b> và <b>Mốc Nạp Toàn Server (Global Goal)</b>.</li>
+            <li><b>Bắt buộc gõ <code>/naptien</code> lấy mã <code>UNGHOxxxxxx</code> trước khi chuyển khoản</b> — tuyệt đối không tự chuyển tiền khi chưa tạo đơn trong game.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card guide-section" id="dungeon">
+        <h2>Hướng Dẫn Dungeon &amp; Phó Bản</h2>
+        <div class="rule-block">
+          <h3>Thông Tin Phó Bản (10 Ải)</h3>
+          <ul class="cmd-list">
+            <li><b>Mục tiêu:</b> Chinh phục <b>10 ải Phó Bản</b> và săn boss để rèn Thần Khí.</li>
+            <li><b>Gợi ý đội hình:</b> Ải 1–5 đi đơn hoặc nhóm; ải 6–10 nên đi Tổ đội (nếu solo 6–10 cần đồ Donate Late).</li>
+            <li><b>Tài nguyên theo dõi:</b> Money, Xu và trạng thái <b>Booster Đổi Xu</b> qua lệnh <code>/booster</code>.</li>
+          </ul>
+        </div>
+        <div class="rule-block">
+          <h3>Cửa Hàng Phó Bản &amp; Rèn Đồ</h3>
+          <ul class="cmd-list">
+            <li><b>Cửa Hàng Phó Bản:</b> Quy đổi nguyên liệu ải nhận <b>Ruby ♦</b> mỗi ngày (mở mục <b>Đổi Ruby T3</b>); có hỗ trợ kích hoạt <b>Booster Đổi Xu</b> bằng <code>/booster</code>.</li>
+            <li><b>Rèn Đồ (TradeDungeon):</b> Rèn và nâng cấp trang bị từ nguyên liệu Phó Bản gồm <b>Kiếm, Giáp, Cúp, Ấn</b>.</li>
+          </ul>
+        </div>
+        <div class="rule-block">
+          <h3>Hòm Báu — Rương Phó Bản</h3>
+          <ul class="cmd-list">
+            <li><b>Cách mở:</b> Dùng <b>Chìa Phó Bản</b> để kiếm tài nguyên hiếm (chuột trái để xem rương, chuột phải để tới khu mở).</li>
+            <li><b>Phần thưởng:</b> <b>Mảnh &amp; Lõi Phó Bản</b>, <b>Hòm Xu</b>, <b>Đá Cường Hóa</b>, <b>Booster Đổi Xu</b>, <b>Kiếm Băng Vực</b> và <b>Thiên Mệnh Thần Ấn</b>.</li>
+          </ul>
+        </div>
+        <div class="rule-block">
+          <h3>Thông Tin Booster</h3>
+          <ul class="cmd-list">
+            <li><b>Theo dõi trong menu:</b> Hiển thị Trạng thái, số booster Đang lưu, Đang chờ, Đang chạy và Booster server.</li>
+            <li><b>Kho chứa:</b> Dung lượng tối đa <b>36 ô</b> (<code>0/36</code>); nhấn vào booster trong kho để sử dụng.</li>
+          </ul>
+        </div>
       </div>
 
       <div class="card guide-section" id="skyblock-guide">
@@ -97,71 +182,3 @@
         <h2>Luật Riêng Cụm Skyblock</h2>
         <div class="rule-block">
           <ul>
-            <li><b>Phá đảo (Insiding / Grief):</b> Cấm lợi dụng quyền thành viên hoặc <code>/is coop</code> trộm đồ, rút sạch <code>/is bank</code> hoặc phá đảo.</li>
-            <li><b>Bẫy khách &amp; Lừa đảo:</b> Cấm TP-Trap/Warp-Trap tại <code>/is warp</code>, <code>/is visit</code> và lừa đảo trên <code>/ah</code>.</li>
-            <li><b>Clone &amp; Hiệu năng:</b> Cấm bơm đồ bằng clone đua <code>/is top</code>, xây máy gây lag hoặc dùng Auto-click/AFK Bot.</li>
-            <li><b>Hình phạt:</b> Gây lag/Auto-farm (tháo máy, tái phạm Jail 12h – 3 ngày); TP-Trap/Phá đảo (Jail 3/7 ngày hoặc Ban); Clone đua top (thu hồi, reset cấp đảo và Ban).</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="card guide-section" id="towny-guide">
-        <h2>Hướng Dẫn Lệnh Towny</h2>
-        <div class="rule-block">
-          <h3>Thị trấn (/t), Lô đất (/plot) &amp; Quốc gia (/n)</h3>
-          <ul class="cmd-list">
-            <li><code>/t new &lt;tên&gt;</code> / <code>/t spawn</code> / <code>/t set spawn</code> — Lập thị trấn, về spawn và đặt spawn.</li>
-            <li><code>/t claim</code> / <code>/t unclaim</code> — Chiếm / trả chunk đất.</li>
-            <li><code>/t add &lt;tên&gt;</code> / <code>/t kick &lt;tên&gt;</code> / <code>/t leave</code> — Quản lý cư dân thị trấn.</li>
-            <li><code>/t deposit &lt;tiền&gt;</code> / <code>/t rank add &lt;tên&gt; &lt;chức_vụ&gt;</code> — Nạp quỹ thuế và bổ nhiệm chức vụ.</li>
-            <li><code>/t toggle pvp</code> — Bật/tắt PvP (tương tự <code>mobs</code>, <code>fire</code>, <code>explosion</code>).</li>
-            <li><code>/plot forsale &lt;giá&gt;</code> / <code>/plot claim</code> / <code>/plot set shop</code> / <code>/plot perm</code> — Mua bán, đặt loại và chỉnh quyền lô đất.</li>
-            <li><code>/n new &lt;tên&gt;</code> / <code>/n add &lt;town&gt;</code> / <code>/n ally add &lt;nation&gt;</code> / <code>/n deposit &lt;tiền&gt;</code> — Quản lý quốc gia.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="card rules-full" id="rules">
-        <h2>Luật Gameplay Server (Towny &amp; Luật Chung)</h2>
-        <div class="rule-block">
-          <ul>
-            <li><b>Spawn Killing &amp; Combat Log:</b> Cấm camp xác tại Spawn/cổng dịch chuyển và cấm thoát game khi đang giao tranh.</li>
-            <li><b>Chiến tranh chính thức:</b> Chỉ đánh/phá công trình Town khác khi có War hoặc tuyên chiến chính thức.</li>
-            <li><b>Gộp Town:</b> Mời người từ Town A về Town mình khi đang tranh chấp với Town B (Lần 1: Jail 12h, Lần 2: Jail 3 ngày, Lần 3: Ban).</li>
-            <li><b>Luật Chat:</b> Cấm spam/CAPS; rao bán ở <code>/trade</code>, chat chung ở <code>/g</code> (vi phạm: Cảnh cáo / Mute 30p – 2h).</li>
-            <li><b>Hình phạt:</b> Vi phạm chung Jail 1/3/7 ngày hoặc Ban; Hacks/X-ray/Free-cam/Fly Ban vĩnh viễn.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <aside class="rightbar">
-      <div class="card">
-        <h3>Kết Nối Server</h3>
-        <div class="ip-box" id="server-ip">GodVN.online</div>
-        <button class="btn green" id="copy-btn">Copy IP</button>
-        <p class="status" id="server-status">Đang kiểm tra trạng thái...</p>
-      </div>
-      <div class="card">
-        <h3>Bản Đồ Trực Tiếp</h3>
-        <p>Xem bản đồ Overworld, Nether và End.</p>
-        <a class="btn blue" href="http://GodVN.online:8100" target="_blank" rel="noopener noreferrer">Mở Live Map</a>
-      </div>
-      <div class="card rules">
-        <h3>Tóm Tắt Nội Quy</h3>
-        <ol>
-          <li>Skyblock: Cấm phá đảo, TP-Trap, máy lag &amp; clone đua top.</li>
-          <li>Towny: Cấm Spawn Killing, Combat Log &amp; gộp Town.</li>
-          <li>Chỉ đánh/phá Town khi có War hoặc tuyên chiến.</li>
-          <li>Dùng đúng kênh <code>/trade</code> &amp; <code>/g</code>.</li>
-          <li>Hacks/X-ray/Free-cam/Fly: Ban vĩnh viễn.</li>
-        </ol>
-        <a class="btn dark" href="#skyblock-rules">Luật Skyblock</a>
-        <a class="btn dark" href="#rules">Luật Towny &amp; Luật Chung</a>
-      </div>
-    </aside>
-  </main>
-
-  <script src="script.js?v=13"></script>
-</body>
-</html>
