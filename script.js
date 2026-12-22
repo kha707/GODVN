@@ -43,7 +43,6 @@ fetch("https://" + statusHost + "/3/" + SERVER_IP)
   const iconMap = {
     skyblock: "block/oak_sapling.png",
     towny: "item/golden_helmet.png",
-    topup: "item/gold_ingot.png",
     dungeon: "item/netherite_sword.png",
     economy: "item/emerald.png",
     rank: "item/name_tag.png",
@@ -83,6 +82,7 @@ fetch("https://" + statusHost + "/3/" + SERVER_IP)
   const menuIcons = {
     "#skyblock-guide": "block/oak_sapling.png",
     "#towny-guide": "item/golden_helmet.png",
+    "#topup": "item/gold_ingot.png",
     "#dungeon": "item/netherite_sword.png",
     "#economy": "item/emerald.png",
     "#rank": "item/name_tag.png",
