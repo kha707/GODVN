@@ -43,6 +43,7 @@ fetch("https://" + statusHost + "/3/" + SERVER_IP)
   const iconMap = {
     skyblock: "block/oak_sapling.png",
     towny: "item/golden_helmet.png",
+    topup: "item/gold_ingot.png",
     dungeon: "item/netherite_sword.png",
     economy: "item/emerald.png",
     rank: "item/name_tag.png",
@@ -332,3 +333,22 @@ fetch("https://" + statusHost + "/3/" + SERVER_IP)
   }
 })();
 
+(function () {
+  const amountSel = document.getElementById("topup-amount");
+  const cmdInput = document.getElementById("topup-cmd");
+  const copyBtn = document.getElementById("copy-topup-btn");
+  if (!amountSel || !cmdInput || !copyBtn) return;
+
+  amountSel.addEventListener("change", function () {
+    cmdInput.value = "/naptien " + amountSel.value;
+  });
+
+  copyBtn.addEventListener("click", async function () {
+    await navigator.clipboard.writeText(cmdInput.value);
+    copyBtn.textContent = "Đã Copy!";
+    setTimeout(function () {
+      copyBtn.textContent = "Copy";
+    }, 1500);
+  });
+})();
+  
